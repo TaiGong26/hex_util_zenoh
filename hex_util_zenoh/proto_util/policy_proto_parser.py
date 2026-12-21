@@ -3,13 +3,6 @@
 # Author: Dong Zhaorui 847235539@qq.com
 # Date  : 2026-11-18
 ################################################################
-"""Parser of the policy frames: transport fields only.
-
-The parser carries a frame as bytes and checks its transport fields; nothing
-here interprets what a field means. Frame shapes live in
-``policy_proto_schema``, the meaning of a frame in ``proto_helper``, and the
-endpoints in ``policy_middleware``.
-"""
 
 from __future__ import annotations
 
