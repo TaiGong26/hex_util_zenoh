@@ -62,7 +62,8 @@ class ArmPayload(TypedDict):
         pos (list): Joint positions.
         vel (list): Joint velocities.
         eff (list): Joint efforts.
-        pose (list): End effector pose as position and quaternion.
+        pose (list): End effector pose in [x, y, z, qw, qx, qy, qz] order:
+            position [x, y, z] followed by quaternion [qw, qx, qy, qz].
         grip_pos (list): Gripper position.
         grip_vel (list): Gripper velocity.
         grip_eff (list): Gripper effort.
@@ -97,8 +98,8 @@ class InferenceFrame(TypedDict):
     """Inference enable flag sent to the model side on every tick.
 
     Attributes:
-        inference_enabled (bool): Whether the robot is running and accepts
-            actions.
+        inference_enabled (bool): Whether the client is publishing
+            observations and accepting action chunks.
     """
 
     inference_enabled: bool
@@ -108,16 +109,19 @@ class DualArmActionManipFrame(TypedDict):
     """Action chunk frame received from the model side.
 
     Attributes:
-        header (HeaderStamp): Reference time of the chunk.
-        chunk_step_interval_ms (int): Duration of one step, in milliseconds.
-        action_mode (str): How the steps are read, one of ``abs``, ``delta``
-            or ``diff``.
-        arm_ctrl_mode (str): What the steps address, either ``pos`` or
-            ``ee``; ``mit`` is not accepted here.
+        header (HeaderStamp): Header of the previous observation frame that
+            triggered inference (its ObservationFrame.header), not the action
+            chunk time.
+        chunk_step_interval_ms (int): Interval between actions in a single
+            action chunk, in milliseconds.
+        action_mode (str): How the client converts model output steps into
+            control commands, one of ``abs``, ``delta`` or ``diff``.
+        arm_ctrl_mode (str): Target control quantity of arm steps, either
+            ``pos`` or ``ee``; ``ee`` control is not supported yet.
         arm (dict): Arm steps keyed by the model field name, each of shape
             ``(steps, dof)``; the pairs ``(pos, abs)``, ``(pos, delta)``,
-            ``(pos, diff)``, ``(ee, abs)`` and ``(ee, delta)`` are the ones
-            the action layer restores.
+            ``(pos, diff)``, ``(ee, abs)`` and ``(ee, delta)`` are defined
+            by the schema.
         grip (dict): Gripper steps keyed by the model field name, each of shape
             ``(steps, dof)``.
     """

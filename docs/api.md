@@ -12,6 +12,8 @@ All public symbols are importable directly from the top-level package:
 from hex_util_zenoh import HexZenohNode
 ```
 
+For policy frame schemas and `msgpack` pack/unpack helpers, see [Protocol Reference](policy_protocol.md).
+
 ---
 
 # `HexZenohNode` — Simple Zenoh Communication Node
