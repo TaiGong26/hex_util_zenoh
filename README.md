@@ -30,6 +30,8 @@
 | **hex_zenoh_node** | Simple pub/sub node wrapping Zenoh sessions | `HexZenohNode` |
 | **proto_util** | Policy frame schemas and msgpack transport helpers | `ObservationFrame`, `InferenceFrame`, `DualArmActionManipFrame`, `pack`, `unpack`, `check_frame` |
 
+> `proto_util` is kept alongside the Zenoh wrapper because policy links need a shared wire contract: it defines the policy frame schemas and provides the `msgpack` pack/unpack and field-check helpers used by those links. See [Protocol Reference](docs/policy_protocol.md) for the field tables and helper API.
+
 ## What problem it solves
 
 - **Simplified Zenoh API**: Wraps the Eclipse Zenoh Python bindings behind a minimal, ROS-like node interface (`create_pub`, `create_sub`, `pub`).
