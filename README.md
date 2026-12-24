@@ -28,6 +28,9 @@
 | Module | Primary Purpose | Key Components |
 |--------|----------------|----------------|
 | **hex_zenoh_node** | Simple pub/sub node wrapping Zenoh sessions | `HexZenohNode` |
+| **proto_util** | Policy frame schemas and msgpack transport helpers | `ObservationFrame`, `InferenceFrame`, `DualArmActionManipFrame`, `pack`, `unpack`, `check_frame` |
+
+> `proto_util` is kept alongside the Zenoh wrapper because policy links need a shared wire contract: it defines the policy frame schemas and provides the `msgpack` pack/unpack and field-check helpers used by those links. See [Protocol Reference](docs/policy_protocol.md) for the field tables and helper API.
 
 ## What problem it solves
 
@@ -47,12 +50,17 @@
 hex_util_zenoh/
 ├── hex_util_zenoh/
 │   ├── __init__.py            # Public exports (HexZenohNode)
-│   └── hex_zenoh_node.py      # HexZenohNode class
+│   ├── hex_zenoh_node.py      # HexZenohNode class
+│   └── proto_util/
+│       ├── __init__.py        # Protocol exports
+│       ├── policy_proto_schema.py  # Frame TypedDict schemas
+│       └── policy_proto_parser.py  # msgpack pack/unpack helpers
 ├── examples/
 │   ├── talker.py              # TalkerNode example (ROS 2 talker style)
 │   └── listener.py            # ListenerNode example (ROS 2 listener style)
 ├── docs/
-│   └── api.md                 # API reference
+│   ├── api.md                 # API reference
+│   └── policy_protocol.md     # Protocol reference
 ├── pyproject.toml              # Project metadata & build configuration
 └── venv.sh                     # Virtual environment setup script
 ```
@@ -136,6 +144,7 @@ python examples/listener.py
 # 📑 Documentation
 
 - [**API Reference**](docs/api.md) — Detailed documentation of the `HexZenohNode` class.
+- [**Protocol Reference**](docs/policy_protocol.md) — Policy frame schemas and `msgpack` pack/unpack helpers.
 
 ---
 
